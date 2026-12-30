@@ -3,12 +3,17 @@ package rs.raf.sk.user_service.controller;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+import rs.raf.sk.user_service.dto.TokenRequestDTO;
+import rs.raf.sk.user_service.dto.TokenResponseDTO;
+import rs.raf.sk.user_service.models.Language;
 import rs.raf.sk.user_service.models.Role;
 import rs.raf.sk.user_service.models.User;
 import rs.raf.sk.user_service.service.UserService;
 
 import java.util.List;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/user")
@@ -56,11 +61,6 @@ public class UserController {
         return new ResponseEntity<>(userService.findByNumOfDownloadedBooks(bookNum), HttpStatus.OK);
     }
 
-    @PostMapping
-    public ResponseEntity<User> createUser(@RequestBody User user){
-        return new ResponseEntity<>(userService.createUser(user), HttpStatus.CREATED);
-    }
-
     @PutMapping("/{userId}")
     @PreAuthorize("hasAuthority('ADMIN)")
     public ResponseEntity<User> banUser(@PathVariable("userId") Long userId){
@@ -69,7 +69,17 @@ public class UserController {
 
     @PutMapping("/{userId}/language/{languageId}")
     @PreAuthorize("hasAuthority('ADMIN')")
-    public ResponseEntity<User> changeLanguage(@PathVariable Long userId, Long languageId){
+    public ResponseEntity<User> changeLanguage(@PathVariable Long userId, @PathVariable Long languageId){
         return new ResponseEntity<>(userService.changeLanguage(userId, languageId), HttpStatus.OK);
+    }
+
+    @PostMapping
+    public ResponseEntity<User> createUser(@RequestBody @Valid User user){
+        return new ResponseEntity<>(userService.createUser(user), HttpStatus.CREATED);
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<TokenResponseDTO> login(@RequestBody @Valid TokenRequestDTO req){
+        return new ResponseEntity<>(userService.login(req), HttpStatus.OK);
     }
 }

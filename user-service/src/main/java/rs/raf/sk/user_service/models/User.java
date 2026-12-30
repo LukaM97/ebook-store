@@ -1,9 +1,6 @@
 package rs.raf.sk.user_service.models;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 import java.util.Date;
 
@@ -18,7 +15,8 @@ public class User {
     private String email;
     private String password;
     private Date dateOfBirth;
-    private String chosenLanguage;
+    @ManyToOne
+    private Language chosenLanguage;
     private int numOfDownloadedBooks;
     private Role role;
     private Status status = Status.OK;
@@ -32,7 +30,7 @@ public class User {
     public Date getDateOfBirth() {
         return dateOfBirth;
     }
-    public String getChosenLanguage(){return chosenLanguage;}
+    public Language getChosenLanguage(){return chosenLanguage;}
     public int getNumOfDownloadedBooks(){return numOfDownloadedBooks;}
     public Role getRole(){return role;}
     public Status getStatus(){return status;}
@@ -44,7 +42,7 @@ public class User {
     public void setEmail(String email){this.email = email;}
     public void setPassword(String password){this.password = password;}
     public void setDateOfBirth(Date date){this.dateOfBirth = date;}
-    public void setChosenLanguage(String language){this.chosenLanguage = language;}
+    public void setChosenLanguage(Language language){this.chosenLanguage = language;}
     public void setNumOfDOwnloadedBooks(int num){this.numOfDownloadedBooks = num;}
     public void setRole(Role role){this.role = role;}
     public void setStatus(Status status){this.status = status;}

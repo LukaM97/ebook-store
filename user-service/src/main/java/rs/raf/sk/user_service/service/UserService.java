@@ -1,5 +1,8 @@
 package rs.raf.sk.user_service.service;
 
+import rs.raf.sk.user_service.dto.TokenRequestDTO;
+import rs.raf.sk.user_service.dto.TokenResponseDTO;
+import rs.raf.sk.user_service.models.Language;
 import rs.raf.sk.user_service.models.Role;
 import rs.raf.sk.user_service.models.User;
 
@@ -16,4 +19,5 @@ public interface UserService {
     User findById(Long id);
     List<User> findByNumOfDownloadedBooks(int bookNum);
     int getNumOfDownloadedBooks(Long userId);
+    TokenResponseDTO login(TokenRequestDTO tokenReq);
 }
