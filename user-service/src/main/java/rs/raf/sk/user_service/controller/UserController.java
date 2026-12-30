@@ -88,4 +88,9 @@ public class UserController {
     public ResponseEntity<TokenResponseDTO> login(@RequestBody @Valid TokenRequestDTO req){
         return new ResponseEntity<>(userService.login(req), HttpStatus.OK);
     }
+
+    @PutMapping("/{userId}/edit-user")
+    public ResponseEntity<User> editUser(@PathVariable Long userId, @RequestBody @Valid User user){
+        return new ResponseEntity<>(userService.editUser(userId, user),HttpStatus.OK);
+    }
 }

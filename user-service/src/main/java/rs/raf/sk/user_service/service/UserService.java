@@ -11,6 +11,7 @@ import java.util.Optional;
 
 public interface UserService {
     User createUser(User user);
+    User editUser(Long userId, User user);
     User banUser(Long userId);
     User unbanUser(Long userId);
     User changeLanguage(Long userId, Long languageId);

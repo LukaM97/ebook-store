@@ -114,4 +114,15 @@ public class UserServiceImplementation implements UserService {
         String token = tokenService.generate(claims);
         return new TokenResponseDTO(token);
     }
+
+    @Override
+    public User editUser(Long userId, User user){
+        User userToEdit = userRepository.findById(userId)
+                .orElseThrow(() -> new NotFoundException("User not found."));
+        userToEdit.setFirstName(user.getFirstName());
+        userToEdit.setLastName(user.getLastName());
+        userToEdit.setEmail(user.getEmail());
+
+        return userToEdit;
+    }
 }
