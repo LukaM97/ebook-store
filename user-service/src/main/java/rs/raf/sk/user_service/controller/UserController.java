@@ -21,33 +21,39 @@ public class UserController {
     }
 
     @GetMapping
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<List<User>> getAllUsers(){
         return new ResponseEntity<>(userService.findAll(), HttpStatus.OK);
     }
 
-    @GetMapping("/{role}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/{role}/role")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<List<User>> getAllUsersByRole(@PathVariable("role") Role role){
         return new ResponseEntity<>(userService.findAllByRole(role), HttpStatus.OK);
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<User> getUserById(@PathVariable("id") Long id){
         return new ResponseEntity<>(userService.findById(id), HttpStatus.OK);
     }
 
-    @GetMapping("/{username}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/{username}/username")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<User> getUserByUsername(@PathVariable("username") String username){
         return new ResponseEntity<>(userService.findByUsername(username), HttpStatus.OK);
     }
 
-    @GetMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/{id}/book-count")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<Integer> getUserNumberOfDownloadedBooks(@PathVariable("id") Long userId){
         return new ResponseEntity<>(userService.getNumOfDownloadedBooks(userId), HttpStatus.OK);
+    }
+
+    @GetMapping("/{book-num}/all-users")
+    @PreAuthorize("hasAuthority('ADMIN')")
+    public ResponseEntity<List<User>> getUsersByNumberOfBooks(@PathVariable("book-num") int bookNum){
+        return new ResponseEntity<>(userService.findByNumOfDownloadedBooks(bookNum), HttpStatus.OK);
     }
 
     @PostMapping
@@ -55,14 +61,14 @@ public class UserController {
         return new ResponseEntity<>(userService.createUser(user), HttpStatus.CREATED);
     }
 
-    @PostMapping("/{userId}")
-    @PreAuthorize("hasRole('ADMIN)")
+    @PutMapping("/{userId}")
+    @PreAuthorize("hasAuthority('ADMIN)")
     public ResponseEntity<User> banUser(@PathVariable("userId") Long userId){
         return new ResponseEntity<>(userService.banUser(userId), HttpStatus.OK);
     }
 
     @PutMapping("/{userId}/language/{languageId}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<User> changeLanguage(@PathVariable Long userId, Long languageId){
         return new ResponseEntity<>(userService.changeLanguage(userId, languageId), HttpStatus.OK);
     }

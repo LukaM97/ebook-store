@@ -4,6 +4,7 @@ import rs.raf.sk.user_service.models.Role;
 import rs.raf.sk.user_service.models.User;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface UserService {
     User createUser(User user);
@@ -13,6 +14,6 @@ public interface UserService {
     List<User> findAllByRole(Role role);
     User findByUsername(String username);
     User findById(Long id);
-    User findByNumOfDownloadedBooks(int num);
+    List<User> findByNumOfDownloadedBooks(int bookNum);
     int getNumOfDownloadedBooks(Long userId);
 }
