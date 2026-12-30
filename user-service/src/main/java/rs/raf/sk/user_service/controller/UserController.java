@@ -67,6 +67,12 @@ public class UserController {
         return new ResponseEntity<>(userService.banUser(userId), HttpStatus.OK);
     }
 
+    @PutMapping("/{userId}/unban")
+    @PreAuthorize("hasAuthority('ADMIN)")
+    public ResponseEntity<User> unbanUser(@PathVariable("userId") Long userId){
+        return new ResponseEntity<>(userService.unbanUser(userId), HttpStatus.OK);
+    }
+
     @PutMapping("/{userId}/language/{languageId}")
     @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<User> changeLanguage(@PathVariable Long userId, @PathVariable Long languageId){

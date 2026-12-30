@@ -44,6 +44,13 @@ public class UserServiceImplementation implements UserService {
     }
 
     @Override
+    public User unbanUser(Long userId) {
+        User user = userRepository.findById(userId).orElseThrow();
+        user.setStatus(Status.OK);
+        return user;
+    }
+
+    @Override
     public User changeLanguage(Long userId, Long languageId) {
         Language lang = languageRepository.findById(languageId).orElseThrow(() -> new NotFoundException("Language not found."));
         User user = userRepository.findById(userId).orElseThrow(() -> new NotFoundException("User not found."));
